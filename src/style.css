@@ -36,3 +36,12 @@ select,textarea{width:100%;border:1px solid #3a3a3a;background:#101010;color:#ee
 .google-btn{width:100%;min-height:46px;border:1px solid #555;background:#fff;color:#222;border-radius:9px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
 .google-btn:disabled{opacity:.6;cursor:wait}
 .google-mark{font-family:Arial,sans-serif;font-size:20px;color:#4285f4}
+
+.booking-form{max-width:760px;grid-template-columns:1fr 1fr}
+.booking-form h2,.booking-form .booking-help,.booking-form>button,.booking-form>.notice{grid-column:1/-1}
+.booking-help{margin:0 0 4px;color:#999;font-size:12px}
+.booking-form label{display:grid;gap:7px;color:#bbb;font-size:12px}
+.booking-form select,.booking-form input,.booking-form textarea{width:100%;min-height:46px;border:1px solid #3a3a3a;background:#101010;color:#eee;border-radius:8px;padding:12px;font:inherit}
+.booking-form textarea{resize:vertical}
+.booking-form button{justify-self:start}
+@media(max-width:620px){.booking-form{grid-template-columns:1fr}.booking-form h2,.booking-form .booking-help,.booking-form>button,.booking-form>.notice{grid-column:auto}.booking-form button{width:100%;justify-content:center}}
