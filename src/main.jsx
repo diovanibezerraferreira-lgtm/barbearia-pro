@@ -1,62 +1,20 @@
 import React from "react";
-import { createRoot } from "react-dom/client";
-import { createClient } from "@supabase/supabase-js";
-import { Scissors, CalendarDays, Users, LayoutDashboard, Wallet, Settings, Bell, Plus, Clock, TrendingUp } from "lucide-react";
-import "./style.css";
-
-const supabase = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY
-  ? createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
-  : null;
-
-function App() {
-  const [active, setActive] = React.useState("Visão geral");
-  const [services, setServices] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
-
-  React.useEffect(() => {
-    let mounted = true;
-    async function loadServices() {
-      if (supabase) {
-        const { data, error } = await supabase.from("services")
-          .select("id,name,price,duration_minutes").eq("active", true).order("name");
-        if (mounted && !error) setServices(data || []);
-      }
-      if (mounted) setLoading(false);
-    }
-    loadServices();
-    return () => { mounted = false; };
-  }, []);
-
-  const nav = [
-    ["Visão geral", LayoutDashboard], ["Agendamentos", CalendarDays],
-    ["Clientes", Users], ["Serviços", Scissors], ["Financeiro", Wallet],
-    ["Configurações", Settings]
-  ];
-
-  return <div className="shell">
-    <aside className="sidebar">
-      <div className="brand"><div className="brand-icon"><Scissors size={22}/></div><div><b>BARBEARIA <span>PRO</span></b><small>GESTÃO INTELIGENTE</small></div></div>
-      <div className="workspace"><i/> PAINEL ADMINISTRATIVO</div>
-      <nav>{nav.map(([label, Icon]) => <button key={label} className={active === label ? "nav active" : "nav"} onClick={() => setActive(label)}><Icon size={18}/>{label}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="avatar">BP</div><div><b>Administrador</b><small>Minha barbearia</small></div><Settings size={17}/></div>
-    </aside>
-    <main className="main">
-      <header><div className="crumb">Painel <span>/</span> <b>{active}</b></div><div className="header-right"><Bell size={19}/><div className="avatar small">BP</div></div></header>
-      <section className="content">
-        <div className="welcome"><div><div className="eyebrow">PAINEL DE CONTROLE</div><h1>{active === "Visão geral" ? "Bem-vindo à sua barbearia 👋" : active}</h1><p>Organize seus atendimentos e acompanhe os resultados do seu negócio.</p></div><button className="primary"><Plus size={17}/> Novo agendamento</button></div>
-        <div className="stats">
-          <article className="stat"><div className="stat-top"><span>AGENDAMENTOS HOJE</span><CalendarDays/></div><strong>—</strong><small>Dados reais aparecerão aqui</small></article>
-          <article className="stat"><div className="stat-top"><span>FATURAMENTO DO DIA</span><Wallet/></div><strong>R$ 0,00</strong><small>Registre suas vendas</small></article>
-          <article className="stat"><div className="stat-top"><span>CLIENTES CADASTRADOS</span><Users/></div><strong>—</strong><small>Base de clientes</small></article>
-          <article className="stat"><div className="stat-top"><span>TICKET MÉDIO</span><TrendingUp/></div><strong>R$ 0,00</strong><small>Por atendimento</small></article>
-        </div>
-        <div className="columns">
-          <section className="panel"><div className="panel-head"><div><h2>Agenda de hoje</h2><p>Próximos atendimentos</p></div><CalendarDays/></div><div className="empty"><Clock size={25}/><b>Sua agenda aparecerá aqui</b><span>Quando os agendamentos forem cadastrados, você poderá acompanhá-los nesta área.</span></div></section>
-          <section className="panel"><div className="panel-head"><div><h2>Serviços cadastrados</h2><p>Dados sincronizados com Supabase</p></div><Scissors/></div>{loading ? <p>Carregando...</p> : services.length ? services.map(s => <div className="service-row" key={s.id}><div><b>{s.name}</b><small><Clock size={12}/> {s.duration_minutes} minutos</small></div><strong>R$ {Number(s.price).toFixed(2).replace(".", ",")}</strong></div>) : <div className="empty"><Scissors size={25}/><b>Nenhum serviço cadastrado</b><span>Cadastre os serviços para começar.</span></div>}</section>
-        </div>
-        <footer>BARBEARIA PRO <span>•</span> Gestão simples, negócio forte.</footer>
-      </section>
-    </main>
-  </div>;
-}
+import{createRoot}from"react-dom/client";
+import{createClient}from"@supabase/supabase-js";
+import{Scissors,CalendarDays,Bell,LogOut,Smartphone,Settings}from"lucide-react";
+import"./style.css";
+const sb=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY);
+const vapid=import.meta.env.VITE_VAPID_PUBLIC_KEY||"";
+const decode=s=>Uint8Array.from(atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+function Auth(){const[mode,M]=React.useState("login"),[name,N]=React.useState(""),[email,E]=React.useState(""),[pass,P]=React.useState(""),[msg,G]=React.useState(""),[busy,B]=React.useState(false);
+async function go(e){e.preventDefault();B(true);G("");try{if(mode==="signup"){const{data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name}}});if(error)throw error;if(data.session){await sb.from("profiles").upsert({id:data.user.id,full_name:name,role:"customer"});const{error:ce}=await sb.from("customers").upsert({auth_user_id:data.user.id,name,email},{onConflict:"auth_user_id"});if(ce)throw ce;}G(data.session?"Cadastro concluído.":"Confirme seu e-mail para entrar.");}else{const{error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;}}catch(x){G(x.message)}finally{B(false)}}
+return <main className="auth-wrap"><form className="auth-card" onSubmit={go}><div className="brand-icon"><Scissors/></div><div className="eyebrow">BARBEARIA PRO</div><h1>{mode==="login"?"Entrar":"Criar conta de cliente"}</h1><p>Acesse seus agendamentos e ative os lembretes.</p>{mode==="signup"&&<label>Nome<input required value={name} onChange={e=>N(e.target.value)}/></label>}<label>E-mail<input type="email" required value={email} onChange={e=>E(e.target.value)}/></label><label>Senha<input type="password" minLength="6" required value={pass} onChange={e=>P(e.target.value)}/></label>{msg&&<div className="notice">{msg}</div>}<button className="primary full" disabled={busy}>{busy?"Aguarde...":mode==="login"?"Entrar":"Cadastrar"}</button><button type="button" className="link-btn" onClick={()=>{M(mode==="login"?"signup":"login");G("")}}>{mode==="login"?"Criar conta":"Já tenho conta"}</button></form></main>}
+function App(){const[session,S]=React.useState(null),[profile,P]=React.useState(null),[appointments,A]=React.useState([]),[services,V]=React.useState([]),[settings,C]=React.useState(null),[tab,T]=React.useState("Início"),[msg,G]=React.useState(""),[busy,B]=React.useState(false);
+React.useEffect(()=>{sb.auth.getSession().then(({data})=>S(data.session));const{data:{subscription}}=sb.auth.onAuthStateChange((_,s)=>S(s));if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});return()=>subscription.unsubscribe()},[]);
+React.useEffect(()=>{if(!session){P(null);return;}let live=true;(async()=>{const{data:p}=await sb.from("profiles").select("id,full_name,role").eq("id",session.user.id).maybeSingle();if(!live)return;P(p);if(p?.role==="customer"){const{data:c}=await sb.from("customers").select("id").eq("auth_user_id",session.user.id).maybeSingle();if(c){const{data}=await sb.from("appointments").select("id,starts_at,status,services(name),barbers(name)").eq("customer_id",c.id).order("starts_at");if(live)A(data||[]);}}else{const[{data:a},{data:v},{data:cfg}]=await Promise.all([sb.from("appointments").select("id,starts_at,status,customers(name),services(name)").gte("starts_at",new Date().toISOString()).order("starts_at").limit(8),sb.from("services").select("id,name,price,duration_minutes").eq("active",true),sb.from("business_settings").select("reminders_enabled,reminder_minutes_before,reminder_message,push_enabled").eq("id",1).maybeSingle()]);if(live){A(a||[]);V(v||[]);C(cfg);}}})();return()=>{live=false}},[session]);
+async function push(){G("");if(!vapid){G("A chave pública VAPID ainda precisa ser configurada no ambiente.");return;}try{const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Permissão de notificação não concedida.");const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(vapid)});const j=sub.toJSON();const{error}=await sb.from("push_subscriptions").upsert({user_id:session.user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth_key:j.keys.auth,user_agent:navigator.userAgent},{onConflict:"user_id,endpoint"});if(error)throw error;G("Notificações ativadas neste dispositivo.");}catch(e){G(e.message)}}
+async function save(e){e.preventDefault();B(true);const{error}=await sb.from("business_settings").update({reminders_enabled:settings.reminders_enabled,push_enabled:settings.push_enabled,reminder_minutes_before:Number(settings.reminder_minutes_before),reminder_message:settings.reminder_message}).eq("id",1);B(false);G(error?.message||"Configurações salvas.");}
+if(!session)return <Auth/>;if(!profile)return <div className="auth-wrap">Carregando...</div>;const client=profile.role==="customer";const dt=x=>new Date(x).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+return <div className="shell"><aside className="sidebar"><div className="brand"><div className="brand-icon"><Scissors/></div><div><b>BARBEARIA <span>PRO</span></b><small>GESTÃO INTELIGENTE</small></div></div><div className="workspace">● {client?"ÁREA DO CLIENTE":"PAINEL ADMINISTRATIVO"}</div><nav>{(client?["Meus horários","Notificações"]:["Início","Agendamentos","Serviços","Configurações"]).map(x=><button className={tab===x?"nav active":"nav"} key={x} onClick={()=>T(x)}>{x==="Notificações"?<Bell/>:<CalendarDays/>}{x}</button>)}</nav><div className="sidebar-bottom"><div className="avatar">{profile.full_name?.slice(0,1)||"B"}</div><div><b>{profile.full_name}</b><small>{profile.role}</small></div><button className="link-btn" onClick={()=>sb.auth.signOut()}><LogOut/></button></div></aside><main className="main"><header><div className="crumb">Barbearia Pro / <b>{tab}</b></div></header><section className="content"><div className="welcome"><div><div className="eyebrow">{client?"ÁREA DO CLIENTE":"PAINEL DE CONTROLE"}</div><h1>{client?"Olá, "+profile.full_name:"Bem-vindo à sua barbearia"}</h1><p>{client?"Consulte seus horários e receba lembretes.":"Gerencie seus atendimentos."}</p></div></div>
+{client&&tab==="Notificações"?<section className="panel"><div className="panel-head"><div><h2>Notificações push</h2><p>Receba lembretes neste dispositivo.</p></div><Smartphone/></div><button className="primary" onClick={push}>Ativar notificações</button>{msg&&<div className="notice">{msg}</div>}</section>:!client&&tab==="Configurações"?<form className="panel settings-form" onSubmit={save}><h2>Configurar lembretes</h2><label className="check-row"><input type="checkbox" checked={!!settings?.reminders_enabled} onChange={e=>C({...settings,reminders_enabled:e.target.checked})}/> Ativar lembretes</label><label className="check-row"><input type="checkbox" checked={!!settings?.push_enabled} onChange={e=>C({...settings,push_enabled:e.target.checked})}/> Permitir push</label><label>Antecedência em minutos<input type="number" min="5" max="1440" value={settings?.reminder_minutes_before??60} onChange={e=>C({...settings,reminder_minutes_before:e.target.value})}/></label><label>Mensagem<textarea rows="3" value={settings?.reminder_message||""} onChange={e=>C({...settings,reminder_message:e.target.value})}/></label><button className="primary" disabled={busy}>Salvar</button>{msg&&<div className="notice">{msg}</div>}</form>:<section className="panel"><div className="panel-head"><div><h2>{client?"Meus agendamentos":tab==="Serviços"?"Serviços ativos":"Próximos agendamentos"}</h2><p>Informações atualizadas do sistema</p></div><CalendarDays/></div>{client?appointments.map(a=><div className="service-row" key={a.id}><div><b>{a.services?.name||"Atendimento"}</b><small>{a.barbers?.name||"Barbeiro"} · {dt(a.starts_at)}</small></div><span className="status">{a.status}</span></div>):tab==="Serviços"?services.map(s=><div className="service-row" key={s.id}><b>{s.name}</b><strong>R$ {Number(s.price).toFixed(2)}</strong></div>):appointments.map(a=><div className="service-row" key={a.id}><div><b>{a.customers?.name||"Cliente"}</b><small>{a.services?.name} · {dt(a.starts_at)}</small></div><span className="status">{a.status}</span></div>)}{!appointments.length&&!services.length&&<div className="empty">Nenhum registro para exibir.</div>}</section>}<footer>BARBEARIA PRO • Gestão simples, negócio forte.</footer></section></main></div>}
 createRoot(document.getElementById("root")).render(<App/>);
