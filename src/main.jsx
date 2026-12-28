@@ -1,7 +1,7 @@
 import React from "react";
 import{createRoot}from"react-dom/client";
 import{createClient}from"@supabase/supabase-js";
-import{Scissors,CalendarDays,Bell,LogOut,Smartphone,Settings,LayoutDashboard,Users,Wallet,Tag,Store,UserRound,Plus,Trash2,Save,Menu,X,Package,Clock,ImagePlus,Boxes,AlertTriangle,Edit3}from"lucide-react";
+import{Scissors,CalendarDays,Bell,BellRing,LogOut,Smartphone,Settings,LayoutDashboard,Users,Wallet,Tag,Store,UserRound,Plus,Trash2,Save,Menu,X,Package,Clock,ImagePlus,Boxes,AlertTriangle,Edit3}from"lucide-react";
 import"./style.css";
 const sb=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY);
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
