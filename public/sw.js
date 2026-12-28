@@ -1,0 +1,2 @@
+self.addEventListener("push",event=>{let d={title:"Barbearia Pro",body:"Você tem um lembrete de agendamento.",url:"/"};try{d={...d,...event.data.json()}}catch{}event.waitUntil(self.registration.showNotification(d.title,{body:d.body,icon:"/icon-192.png",data:{url:d.url||"/"}}));});
+self.addEventListener("notificationclick",event=>{event.notification.close();event.waitUntil(clients.openWindow(event.notification.data?.url||"/"));});
