@@ -91,3 +91,37 @@ select,textarea{width:100%;border:1px solid #3a3a3a;background:#101010;color:#ee
 .alert-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
 @keyframes appointmentPulse{0%,100%{box-shadow:0 8px 30px #0008}50%{box-shadow:0 0 0 5px #d4af3740,0 8px 30px #0008}}
 @media(max-width:650px){.welcome-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{font-size:12px;padding:11px 8px}.new-appointment-alert{align-items:flex-start;gap:10px;padding:14px 38px 14px 12px;flex-wrap:wrap}.new-appointment-icon{width:40px;height:40px;flex-basis:40px}.new-appointment-copy strong{font-size:14px}.new-appointment-copy span{font-size:12px}.alert-open{margin-left:50px}}
+
+/* Dynamic barbershop themes */
+.shell{--accent:#d0a653;--accent-soft:#302719;--accent-glow:#d0a653}
+.shell .brand-icon,.shell .primary,.shell .alert-open{background:var(--accent);border-color:var(--accent)}
+.shell .eyebrow,.shell .stat-top svg,.shell .mobile-item.active,.shell .nav.active,.shell .workspace i{color:var(--accent)}
+.shell .nav.active{background:var(--accent-soft)}
+.shell .workspace i{background:var(--accent)}
+.shell .mobile-item.active{color:var(--accent)}
+.shell .install-app{border-color:var(--accent);color:var(--accent)}
+.shell .sound-toggle.active{border-color:var(--accent);color:var(--accent)}
+.shell .new-appointment-alert{border-color:var(--accent);background:linear-gradient(110deg,var(--accent-soft),#171717 70%)}
+.shell .new-appointment-icon{background:var(--accent);color:#17130d}
+.shell .new-appointment-copy strong{color:var(--accent)}
+.shell .theme-settings{display:grid;gap:14px;padding:17px 0;border-top:1px solid #303030;border-bottom:1px solid #303030}
+.shell .theme-settings h3{margin:0 0 5px;font-size:15px}
+.shell .theme-settings p{margin:0;color:#888;font-size:12px}
+.shell .theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shell .theme-option{display:grid;gap:8px;text-align:left;padding:12px;border:1px solid #353535;border-radius:10px;background:#202020;color:#f5f2ec;cursor:pointer}
+.shell .theme-option.selected{border:2px solid var(--accent);padding:11px;background:var(--accent-soft)}
+.shell .theme-option b{font-size:12px}
+.shell .theme-option small{font-size:10px;color:#aaa}
+.shell .theme-swatches{display:flex;gap:5px}
+.shell .theme-swatches i{display:block;width:26px;height:26px;border-radius:50%;border:1px solid #ffffff25}
+.shell.theme-light{background:#f4f0e8;color:#28231b}
+.shell.theme-light .sidebar,.shell.theme-light .mobile-nav,.shell.theme-light .mobile-more{background:#e8e0d2;border-color:#d4c8b5}
+.shell.theme-light header{border-color:#d8cebf}
+.shell.theme-light .stat,.shell.theme-light .panel,.shell.theme-light .theme-option{background:#fff;border-color:#ded5c7;color:#28231b}
+.shell.theme-light .nav{color:#6e675d}
+.shell.theme-light .nav.active{color:#4b3518}
+.shell.theme-light .welcome h1,.shell.theme-light .crumb b,.shell.theme-light .brand b{color:#28231b}
+.shell.theme-light input,.shell.theme-light select,.shell.theme-light textarea{background:#fff;color:#28231b;border-color:#d4c8b5}
+.shell.theme-light .theme-option.selected{background:#f3ead9}
+.shell.theme-light .new-appointment-alert{background:linear-gradient(110deg,#eee1c9,#fff 70%)}
+@media(max-width:650px){.shell .theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
