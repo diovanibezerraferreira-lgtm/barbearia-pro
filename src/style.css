@@ -45,3 +45,5 @@ select,textarea{width:100%;border:1px solid #3a3a3a;background:#101010;color:#ee
 .booking-form textarea{resize:vertical}
 .booking-form button{justify-self:start}
 @media(max-width:620px){.booking-form{grid-template-columns:1fr}.booking-form h2,.booking-form .booking-help,.booking-form>button,.booking-form>.notice{grid-column:auto}.booking-form button{width:100%;justify-content:center}}
+
+.header-actions{display:flex;align-items:center;gap:10px}.install-app{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #8e713c;border-radius:8px;background:#292319;color:#e3c17e;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.install-app:disabled{opacity:.65;cursor:default}@media(max-width:620px){.header-actions{gap:5px}.install-app{font-size:10px;padding:8px 9px;gap:5px}.install-app svg{width:14px;height:14px}}
