@@ -76,3 +76,18 @@ select,textarea{width:100%;border:1px solid #3a3a3a;background:#101010;color:#ee
 .product-info strong{color:#d6b36c;font-size:18px}
 .product-info small{color:#999}
 @media(max-width:700px){.catalog-toolbar{align-items:flex-start}.catalog-toolbar .primary{white-space:nowrap;padding:11px 12px;font-size:12px}.product-admin-row{gap:9px}.product-thumb{width:48px;height:48px;flex-basis:48px}.product-admin-main small{font-size:11px}.product-actions{flex-direction:column}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-card>img,.product-placeholder{height:135px}}
+
+/* Alertas de novos agendamentos */
+.welcome-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 15px;border-radius:10px;border:1px solid #80652f;background:#2a2418;color:#f0ce83;font-weight:750;cursor:pointer}
+.sound-toggle.active{background:#263526;border-color:#65845b;color:#c5e8b8}
+.new-appointment-alert{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 20px;padding:18px 48px 18px 18px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(110deg,#34280f,#171717 70%);box-shadow:0 8px 30px #0008;animation:appointmentPulse 1.4s ease-in-out 2}
+.new-appointment-icon{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:#d4af37;color:#17130b}
+.new-appointment-copy{display:grid;gap:4px;flex:1;min-width:0}
+.new-appointment-copy strong{font-size:17px;letter-spacing:.06em;color:#f2ce76}
+.new-appointment-copy b{font-size:15px;color:#fff}
+.new-appointment-copy span{font-size:13px;color:#c8c1b1}
+.alert-open{border:0;border-radius:9px;padding:11px 14px;background:#d4af37;color:#17130b;font-weight:800;cursor:pointer}
+.alert-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer}
+@keyframes appointmentPulse{0%,100%{box-shadow:0 8px 30px #0008}50%{box-shadow:0 0 0 5px #d4af3740,0 8px 30px #0008}}
+@media(max-width:650px){.welcome-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{font-size:12px;padding:11px 8px}.new-appointment-alert{align-items:flex-start;gap:10px;padding:14px 38px 14px 12px;flex-wrap:wrap}.new-appointment-icon{width:40px;height:40px;flex-basis:40px}.new-appointment-copy strong{font-size:14px}.new-appointment-copy span{font-size:12px}.alert-open{margin-left:50px}}
