@@ -1,7 +1,7 @@
 import React from "react";
 import{createRoot}from"react-dom/client";
 import{createClient}from"@supabase/supabase-js";
-import{Scissors,CalendarDays,Bell,BellRing,LogOut,Smartphone,Settings,LayoutDashboard,Users,Wallet,Tag,Store,UserRound,Plus,Trash2,Save,Menu,X,Package,Clock,ImagePlus,Boxes,AlertTriangle,Edit3}from"lucide-react";
+import{Scissors,CalendarDays,Bell,BellRing,LogOut,Smartphone,Settings,LayoutDashboard,Users,Wallet,Tag,Store,UserRound,Plus,Trash2,Save,Menu,X,Package,Clock,ImagePlus,Boxes,AlertTriangle,Edit3,MessageCircle}from"lucide-react";
 import"./style.css";
 const sb=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY);
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -73,5 +73,6 @@ tab==="Configurações"?<form className="panel settings-form" onSubmit={saveSett
 {!client&&<nav className="mobile-nav">{tabs.slice(0,5).map(([x,Icon])=><button className={tab===x?"mobile-item active":"mobile-item"} key={x} onClick={()=>T(x)}><Icon size={19}/><span>{x}</span></button>)}<button className="mobile-item" onClick={()=>T("Mais")}><Menu size={19}/><span>Mais</span></button></nav>}
 {tab==="Mais"&&<div className="mobile-more">{tabs.slice(5).map(([x,Icon])=><button className="nav" onClick={()=>T(x)}><Icon size={17}/>{x}</button>)}</div>}
 {client&&<nav className="mobile-nav">{(data.settings?.catalog_enabled?[...clientTabs,["Catálogo",Store]]:clientTabs).map(([x,Icon])=><button className={tab===x?"mobile-item active":"mobile-item"} onClick={()=>T(x)}><Icon size={19}/><span>{x}</span></button>)}</nav>}
+<button type="button" className="whatsapp-attendant" onClick={()=>{const phone=String(data.settings?.whatsapp_phone||"").replace(/\\D/g,"");if(phone.length<10){G("O WhatsApp do atendente ainda não está configurado. Cadastre o número em Catálogo / Loja online.");return;}const fullPhone=phone.startsWith("55")?phone:"55"+phone;window.open("https://wa.me/"+fullPhone+"?text="+encodeURIComponent("Olá! Gostaria de falar com um atendente."),"_blank","noopener,noreferrer");}} aria-label="Falar com atendente pelo WhatsApp"><MessageCircle size={21}/><span>Falar com atendente</span></button>
 </div>}
 createRoot(document.getElementById("root")).render(<App/>);
