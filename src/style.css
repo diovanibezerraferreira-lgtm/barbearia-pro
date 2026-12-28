@@ -132,3 +132,6 @@ select,textarea{width:100%;border:1px solid #3a3a3a;background:#101010;color:#ee
 .whatsapp-attendant:hover{transform:translateY(-2px);box-shadow:0 11px 28px #0009}
 .whatsapp-attendant svg{flex:0 0 auto}
 @media(max-width:620px){.whatsapp-attendant{right:14px;bottom:calc(82px + env(safe-area-inset-bottom));padding:12px 15px;font-size:12px;box-shadow:0 5px 18px #0008}}
+
+
+.push-status{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#302719;color:#e5cc88;font-size:14px}.push-status.active{background:#153323;color:#8ee0a8;border:1px solid #286b42}
