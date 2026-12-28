@@ -54,6 +54,6 @@ tab==="Configurações"?<form className="panel settings-form" onSubmit={saveSett
 <footer>BARBEARIA PRO • Gestão simples, negócio forte.</footer></section></main>
 {!client&&<nav className="mobile-nav">{tabs.slice(0,5).map(([x,Icon])=><button className={tab===x?"mobile-item active":"mobile-item"} key={x} onClick={()=>T(x)}><Icon size={19}/><span>{x}</span></button>)}<button className="mobile-item" onClick={()=>T("Mais")}><Menu size={19}/><span>Mais</span></button></nav>}
 {tab==="Mais"&&<div className="mobile-more">{tabs.slice(5).map(([x,Icon])=><button className="nav" onClick={()=>T(x)}><Icon size={17}/>{x}</button>)}</div>}
-{client&&<nav className="mobile-nav">{clientTabs.map(([x,Icon])=><button className={tab===x?"mobile-item active":"mobile-item"} onClick={()=>T(x)}><Icon size={19}/><span>{x}</span></button>)}</nav>}
+{client&&<nav className="mobile-nav">{(data.settings?.catalog_enabled?[...clientTabs,["Catálogo",Store]]:clientTabs).map(([x,Icon])=><button className={tab===x?"mobile-item active":"mobile-item"} onClick={()=>T(x)}><Icon size={19}/><span>{x}</span></button>)}</nav>}
 </div>}
 createRoot(document.getElementById("root")).render(<App/>);
